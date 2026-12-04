@@ -8,13 +8,6 @@
 #include "GameFramework/Character.h"
 
 
-// Sets default values
-AHProjectile::AHProjectile()
-{
-	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
-	PrimaryActorTick.bCanEverTick = true;
-}
-
 // Called when the game starts or when spawned
 void AHProjectile::BeginPlay()
 {
@@ -43,12 +36,6 @@ void AHProjectile::BeginPlay()
 	}
 
 	UGameplayStatics::SpawnEmitterAtLocation(this, MuzzleFlashParticles, GetActorLocation());
-}
-
-// Called every frame
-void AHProjectile::Tick(float DeltaTime)
-{
-	Super::Tick(DeltaTime);
 }
 
 void AHProjectile::HandleHit(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp,
