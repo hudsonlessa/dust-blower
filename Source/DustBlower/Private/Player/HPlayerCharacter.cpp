@@ -27,7 +27,7 @@ void AHPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
 
 	if (ensure(Input_Jump))
 	{
-		EIC->BindAction(Input_Jump, ETriggerEvent::Triggered, this, &AHPlayerCharacter::HandleJump);
+		EIC->BindAction(Input_Jump, ETriggerEvent::Started, this, &AHPlayerCharacter::HandleJump);
 	}
 
 	if (ensure(Input_Sprint))
