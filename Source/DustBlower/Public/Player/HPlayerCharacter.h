@@ -35,6 +35,9 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category="Input")
 	TObjectPtr<UInputAction> Input_Crouch;
 
+	UPROPERTY(EditDefaultsOnly, Category="Input")
+	TObjectPtr<UInputAction> Input_PrimaryAction;
+
 	void HandleMove(const FInputActionInstance& ActionInstance);
 
 	void HandleLook(const FInputActionValue& ActionValue);
@@ -44,4 +47,6 @@ private:
 	void HandleSprint();
 
 	void HandleCrouch();
+
+	void HandlePrimaryAction();
 };

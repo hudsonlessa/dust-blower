@@ -39,6 +39,11 @@ void AHPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
 	{
 		EIC->BindAction(Input_Crouch, ETriggerEvent::Started, this, &AHPlayerCharacter::HandleCrouch);
 	}
+
+	if (ensure(Input_PrimaryAction))
+	{
+		EIC->BindAction(Input_PrimaryAction, ETriggerEvent::Started, this, &AHPlayerCharacter::HandlePrimaryAction);
+	}
 }
 
 void AHPlayerCharacter::HandleMove(const FInputActionInstance& ActionInstance)
@@ -100,4 +105,15 @@ void AHPlayerCharacter::HandleCrouch()
 	}
 
 	ACSC->ExecuteActionCommand(Command_Action_Movement_Crouch);
+}
+
+void AHPlayerCharacter::HandlePrimaryAction()
+{
+	UHActionCommandSystemComponent* ACSC = GetComponentByClass<UHActionCommandSystemComponent>();
+	if (!IsValid(ACSC))
+	{
+		return;
+	}
+
+	ACSC->ExecuteActionCommand(Command_Action_PlayAnimMontage_LaunchProjectile);
 }

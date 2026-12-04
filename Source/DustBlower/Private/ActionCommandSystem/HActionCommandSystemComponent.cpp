@@ -62,6 +62,11 @@ void UHActionCommandSystemComponent::UndoActionCommand(FGameplayTag ActionComman
 	PersistentActionCommandsTags.RemoveTag(ActionCommandTag);
 }
 
+void UHActionCommandSystemComponent::ExecutePendingActionCommand()
+{
+	ExecuteActionCommand(PendingActionCommandTag);
+}
+
 UHActionCommand* UHActionCommandSystemComponent::FindActionCommand(FGameplayTag ActionCommandTag,
                                                                    TArray<UHActionCommand*> ActionCommands)
 {

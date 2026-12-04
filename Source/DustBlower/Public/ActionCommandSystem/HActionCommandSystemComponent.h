@@ -20,6 +20,13 @@ public:
 
 	void UndoActionCommand(FGameplayTag ActionCommandTag);
 
+	FORCEINLINE void SetPendingActionCommandTag(FGameplayTag ActionCommandTag)
+	{
+		PendingActionCommandTag = ActionCommandTag;
+	}
+
+	void ExecutePendingActionCommand();
+
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
@@ -33,6 +40,8 @@ private:
 
 	UPROPERTY()
 	FGameplayTagContainer PersistentActionCommandsTags;
+
+	FGameplayTag PendingActionCommandTag;
 
 	UHActionCommand* FindActionCommand(FGameplayTag ActionCommandTag, TArray<UHActionCommand*> ActionCommands);
 
