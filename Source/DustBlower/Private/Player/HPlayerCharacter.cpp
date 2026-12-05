@@ -56,7 +56,7 @@ void AHPlayerCharacter::HandleMove(const FInputActionInstance& ActionInstance)
 	const FVector2D AxisValue = ActionValue.Get<FVector2D>();
 
 	UHActionCommandSystemComponent* ACSC = GetComponentByClass<UHActionCommandSystemComponent>();
-	if (IsValid(ACSC) && AxisValue.X < 0.0f)
+	if (IsValid(ACSC) && (AxisValue.X < 0.0f || !FMath::IsNearlyZero(AxisValue.Y)))
 	{
 		ACSC->UndoActionCommand(Command_Action_Movement_Sprint);
 	}
