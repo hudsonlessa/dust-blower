@@ -3,9 +3,8 @@
 
 #include "DustBlower/Public/Player/HPlayerController.h"
 
+#include "HDebugCVars.h"
 
-static TAutoConsoleVariable<bool> CVarDrawDebugLines(
-	TEXT("h.DrawDebugLines"), false, TEXT("Draw debug lines."), ECVF_Cheat);
 
 FVector AHPlayerController::Aim()
 {

@@ -3,10 +3,9 @@
 
 #include "ActionCommandSystem/HActionCommand_LaunchProjectile.h"
 
+#include "HDebugCVars.h"
 #include "Player/HPlayerController.h"
 
-
-static const auto CVarDrawDebugLines = IConsoleManager::Get().FindTConsoleVariableDataBool(TEXT("h.DrawDebugLines"));
 
 void UHActionCommand_LaunchProjectile::Execute(AActor* Instigator)
 {
@@ -61,7 +60,7 @@ void UHActionCommand_LaunchProjectile::Execute(AActor* Instigator)
 void UHActionCommand_LaunchProjectile::DrawDebugLines(const FVector& LineStart, const FVector& LineEnd)
 {
 #if WITH_EDITOR
-	if (!CVarDrawDebugLines && CVarDrawDebugLines->GetValueOnGameThread())
+	if (!CVarDrawDebugLines.GetValueOnGameThread())
 	{
 		UE_LOG(LogTemp, Display, TEXT("Debug lines drawing disabled via cvar 'CVarDrawDebugLines'"));
 		return;
