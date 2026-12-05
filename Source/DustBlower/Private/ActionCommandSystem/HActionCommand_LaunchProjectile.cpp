@@ -6,8 +6,7 @@
 #include "Player/HPlayerController.h"
 
 
-static TAutoConsoleVariable<bool> CVarDrawDebugLines(
-	TEXT("h.DrawDebugLines"), false, TEXT("Draw debug lines."), ECVF_Cheat);
+static const auto CVarDrawDebugLines = IConsoleManager::Get().FindTConsoleVariableDataBool(TEXT("h.DrawDebugLines"));
 
 void UHActionCommand_LaunchProjectile::Execute(AActor* Instigator)
 {
@@ -62,7 +61,7 @@ void UHActionCommand_LaunchProjectile::Execute(AActor* Instigator)
 void UHActionCommand_LaunchProjectile::DrawDebugLines(const FVector& LineStart, const FVector& LineEnd)
 {
 #if WITH_EDITOR
-	if (!CVarDrawDebugLines.GetValueOnGameThread())
+	if (!CVarDrawDebugLines && CVarDrawDebugLines->GetValueOnGameThread())
 	{
 		UE_LOG(LogTemp, Display, TEXT("Debug lines drawing disabled via cvar 'CVarDrawDebugLines'"));
 		return;
