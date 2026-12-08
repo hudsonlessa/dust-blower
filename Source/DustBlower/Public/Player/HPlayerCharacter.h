@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "HDamageable.h"
 #include "GameFramework/Character.h"
 #include "HPlayerCharacter.generated.h"
 
@@ -11,13 +12,17 @@ struct FInputActionInstance;
 class UInputAction;
 
 UCLASS()
-class DUSTBLOWER_API AHPlayerCharacter : public ACharacter
+class DUSTBLOWER_API AHPlayerCharacter : public ACharacter, public IHDamageable
 {
 	GENERATED_BODY()
 
 public:
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+
+	virtual void ChangeHealth(float Amount) override;
+
+	void Die();
 
 private:
 	UPROPERTY(EditDefaultsOnly, Category="Input")

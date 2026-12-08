@@ -6,6 +6,7 @@
 #include "EnhancedInputComponent.h"
 #include "HGameplayTags.h"
 #include "ActionCommandSystem/HActionCommandSystemComponent.h"
+#include "Components/HAttributesComponent.h"
 
 
 // Called to bind functionality to input
@@ -44,6 +45,17 @@ void AHPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
 	{
 		EIC->BindAction(Input_PrimaryAction, ETriggerEvent::Started, this, &AHPlayerCharacter::HandlePrimaryAction);
 	}
+}
+
+void AHPlayerCharacter::ChangeHealth(float Amount)
+{
+	UHAttributesComponent* AttributesComponent = GetComponentByClass<UHAttributesComponent>();
+	if (!ensure(AttributesComponent))
+	{
+		return;
+	}
+
+	AttributesComponent->ChangeHealth(Amount);
 }
 
 void AHPlayerCharacter::HandleMove(const FInputActionInstance& ActionInstance)
@@ -116,4 +128,18 @@ void AHPlayerCharacter::HandlePrimaryAction()
 	}
 
 	ACSC->ExecuteActionCommand(Command_Action_PlayAnimMontage_LaunchProjectile);
+}
+
+void AHPlayerCharacter::Die()
+{
+	USkeletalMeshComponent* MeshComponent = GetComponentByClass<USkeletalMeshComponent>();
+	if (!ensure(MeshComponent))
+	{
+		return;
+	}
+
+	Controller->UnPossess();
+	MeshComponent->SetSimulatePhysics(true);
+
+	SetLifeSpan(10.0f);
 }
