@@ -14,8 +14,13 @@ class DUSTBLOWER_API AHPlayerController : public APlayerController
 public:
 	FVector Aim();
 
+	AActor* TargetActor();
+
 private:
 	float AimDistance = 10000.0f;
+
+	UPROPERTY(EditDefaultsOnly)
+	float TargetActorDistance = 5000.0f;
 
 	void DrawDebugLines(const FVector& LineStart, const FVector& LineEnd);
 };

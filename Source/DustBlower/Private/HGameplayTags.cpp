@@ -8,3 +8,5 @@ UE_DEFINE_GAMEPLAY_TAG(Command_Action_LaunchProjectile_Magic, "Command.Action.La
 
 UE_DEFINE_GAMEPLAY_TAG(Command_Action_PlayAnimMontage_LaunchProjectile,
                        "Command.Action.PlayAnimMontage.LaunchProjectile");
+
+UE_DEFINE_GAMEPLAY_TAG(Command_Action_Interact, "Command.Action.Interact");

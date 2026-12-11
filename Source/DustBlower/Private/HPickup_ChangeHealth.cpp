@@ -4,18 +4,19 @@
 #include "HPickup_ChangeHealth.h"
 
 #include "HDamageable.h"
+#include "Components/HInteractionComponent.h"
 
 
-void AHPickup_ChangeHealth::HandleBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
-                                               UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep,
-                                               const FHitResult& SweepResult)
+void AHPickup_ChangeHealth::HandleInteraction(UHInteractionComponent* Interactor)
 {
-	if (!IsValid(OtherActor))
+	if (!IsValid(Interactor))
 	{
 		return;
 	}
 
-	IHDamageable* DamageableActor = Cast<IHDamageable>(OtherActor);
+	AActor* InteractorOwner = Interactor->GetOwner();
+
+	IHDamageable* DamageableActor = Cast<IHDamageable>(InteractorOwner);
 	if (!DamageableActor)
 	{
 		return;
@@ -23,5 +24,5 @@ void AHPickup_ChangeHealth::HandleBeginOverlap(UPrimitiveComponent* OverlappedCo
 
 	DamageableActor->ChangeHealth(Amount);
 
-	Super::HandleBeginOverlap(OverlappedComponent, OtherActor, OtherComp, OtherBodyIndex, bFromSweep, SweepResult);
+	Super::HandleInteraction(Interactor);
 }

@@ -3,20 +3,27 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "HInteractable.h"
 #include "GameFramework/Actor.h"
 #include "HPickup.generated.h"
 
 UCLASS(Abstract)
-class DUSTBLOWER_API AHPickup : public AActor
+class DUSTBLOWER_API AHPickup : public AActor, public IHInteractable
 {
 	GENERATED_BODY()
+
+public:
+	virtual void BeTargeted() override;
+
+	virtual void BeUntargeted() override;
+
+	virtual void HandleInteraction(UHInteractionComponent* Interactor) override;
 
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
-	UFUNCTION()
-	virtual void HandleBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
-	                                UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep,
-	                                const FHitResult& SweepResult);
+private:
+	UPROPERTY(EditDefaultsOnly)
+	FText Cue;
 };

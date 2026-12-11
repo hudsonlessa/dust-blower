@@ -45,6 +45,11 @@ void AHPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
 	{
 		EIC->BindAction(Input_PrimaryAction, ETriggerEvent::Started, this, &AHPlayerCharacter::HandlePrimaryAction);
 	}
+
+	if (ensure(Input_Interact))
+	{
+		EIC->BindAction(Input_Interact, ETriggerEvent::Started, this, &AHPlayerCharacter::HandleInteract);
+	}
 }
 
 void AHPlayerCharacter::ChangeHealth(float Amount)
@@ -128,6 +133,17 @@ void AHPlayerCharacter::HandlePrimaryAction()
 	}
 
 	ACSC->ExecuteActionCommand(Command_Action_PlayAnimMontage_LaunchProjectile);
+}
+
+void AHPlayerCharacter::HandleInteract()
+{
+	UHActionCommandSystemComponent* ACSC = GetComponentByClass<UHActionCommandSystemComponent>();
+	if (!IsValid(ACSC))
+	{
+		return;
+	}
+
+	ACSC->ExecuteActionCommand(Command_Action_Interact);
 }
 
 void AHPlayerCharacter::Die()

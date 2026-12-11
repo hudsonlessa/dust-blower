@@ -3,26 +3,58 @@
 
 #include "HPickup.h"
 
-#include "Components/BoxComponent.h"
+#include "UI/HinteractionCue.h"
+#include "Components/WidgetComponent.h"
 
 
-// Called when the game starts or when spawned
 void AHPickup::BeginPlay()
 {
 	Super::BeginPlay();
 
-	UStaticMeshComponent* MeshComponent = GetComponentByClass<UStaticMeshComponent>();
-	if (!ensure(MeshComponent))
+	UWidgetComponent* WidgetComponent = GetComponentByClass<UWidgetComponent>();
+	if (!ensure(WidgetComponent))
 	{
 		return;
 	}
 
-	MeshComponent->OnComponentBeginOverlap.AddDynamic(this, &AHPickup::HandleBeginOverlap);
+	UUserWidget* Widget = WidgetComponent->GetWidget();
+	if (!ensure(Widget))
+	{
+		return;
+	}
+
+	UHinteractionCue* InteractionCue = Cast<UHinteractionCue>(Widget);
+	if (!IsValid(InteractionCue))
+	{
+		return;
+	}
+
+	InteractionCue->UpdateText(Cue);
 }
 
-void AHPickup::HandleBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
-                                  UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep,
-                                  const FHitResult& SweepResult)
+void AHPickup::BeTargeted()
+{
+	UWidgetComponent* WidgetComponent = GetComponentByClass<UWidgetComponent>();
+	if (!ensure(WidgetComponent))
+	{
+		return;
+	}
+
+	WidgetComponent->SetVisibility(true);
+}
+
+void AHPickup::BeUntargeted()
+{
+	UWidgetComponent* WidgetComponent = GetComponentByClass<UWidgetComponent>();
+	if (!ensure(WidgetComponent))
+	{
+		return;
+	}
+
+	WidgetComponent->SetVisibility(false);
+}
+
+void AHPickup::HandleInteraction(UHInteractionComponent* Interactor)
 {
 	Destroy();
 }
