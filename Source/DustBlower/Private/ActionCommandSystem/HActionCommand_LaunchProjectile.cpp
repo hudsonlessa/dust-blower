@@ -28,7 +28,8 @@ void UHActionCommand_LaunchProjectile::Execute(AActor* Instigator)
 		return;
 	}
 
-	const FVector TargetLocation = InstigatorController->Aim();
+	const FHitResult Hit = InstigatorController->Aim();
+	const FVector TargetLocation = Hit.bBlockingHit ? Hit.ImpactPoint : Hit.TraceEnd;
 
 	const USkeletalMeshComponent* InstigatorMesh = Instigator->GetComponentByClass<USkeletalMeshComponent>();
 	if (!IsValid(InstigatorMesh))

@@ -24,5 +24,8 @@ public:
 	void Interact();
 
 private:
+	UPROPERTY(EditDefaultsOnly)
+	float Range = 0.0f;
+
 	IHInteractable* Interactable = nullptr;
 };

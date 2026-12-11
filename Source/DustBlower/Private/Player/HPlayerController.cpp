@@ -6,7 +6,7 @@
 #include "HDebugCVars.h"
 
 
-FVector AHPlayerController::Aim()
+FHitResult AHPlayerController::Aim(float Range)
 {
 	FVector Location;
 	FVector Direction;
@@ -18,7 +18,7 @@ FVector AHPlayerController::Aim()
 	DeprojectScreenPositionToWorld(ScreenWidth / 2, ScreenHeight / 2, Location, Direction);
 
 	const FVector LineStart = Location;
-	const FVector LineEnd = LineStart + Direction * AimDistance;
+	const FVector LineEnd = LineStart + Direction * Range;
 
 	FCollisionQueryParams Params;
 	Params.AddIgnoredActor(this);
@@ -31,37 +31,7 @@ FVector AHPlayerController::Aim()
 
 	DrawDebugLines(LineStart, LineEnd);
 
-	const FVector TargetLocation = Hit.bBlockingHit ? Hit.ImpactPoint : LineEnd;
-	return TargetLocation;
-}
-
-// TODO: DRY
-AActor* AHPlayerController::TargetActor()
-{
-	FVector Location;
-	FVector Direction;
-
-	int32 ScreenWidth;
-	int32 ScreenHeight;
-	GetViewportSize(ScreenWidth, ScreenHeight);
-
-	DeprojectScreenPositionToWorld(ScreenWidth / 2, ScreenHeight / 2, Location, Direction);
-
-	const FVector LineStart = Location;
-	const FVector LineEnd = LineStart + Direction * TargetActorDistance;
-
-	FCollisionQueryParams Params;
-	Params.AddIgnoredActor(this);
-
-	const UWorld* World = GetWorld();
-	check(World);
-
-	FHitResult Hit;
-	GetWorld()->LineTraceSingleByChannel(Hit, LineStart, LineEnd, ECC_Visibility, Params);
-
-	DrawDebugLines(LineStart, LineEnd);
-
-	return Hit.GetActor();
+	return Hit;
 }
 
 void AHPlayerController::DrawDebugLines(const FVector& LineStart, const FVector& LineEnd)

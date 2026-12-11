@@ -35,7 +35,8 @@ void UHInteractionComponent::TickComponent(float DeltaTime, ELevelTick TickType,
 		return;
 	}
 
-	AActor* Target = OwnerController->TargetActor();
+	const FHitResult Hit = OwnerController->Aim(Range);
+	AActor* Target = Hit.GetActor();
 
 	IHInteractable* OldInteractable = Interactable;
 	Interactable = Cast<IHInteractable>(Target);
