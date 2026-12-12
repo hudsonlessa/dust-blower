@@ -13,5 +13,13 @@ UCLASS()
 class DUSTBLOWER_API AHGameModeBase : public AGameModeBase
 {
 	GENERATED_BODY()
-	
+
+public:
+	void HandleActorDeath(AActor* Actor);
+
+private:
+	UPROPERTY(EditDefaultsOnly)
+	float PlayerCharacterRespawnDelay = 5.0f;
+
+	void RespawnPlayerCharacter(AController* Controller);
 };

@@ -3,6 +3,8 @@
 
 #include "Components/HAttributesComponent.h"
 
+#include "HGameModeBase.h"
+#include "Kismet/GameplayStatics.h"
 #include "Player/HPlayerCharacter.h"
 
 
@@ -30,6 +32,11 @@ void UHAttributesComponent::ChangeHealth(float Amount)
 	{
 		return;
 	}
+
+	AHGameModeBase* GM = Cast<AHGameModeBase>(UGameplayStatics::GetGameMode(this));
+	check(GM);
+
+	GM->HandleActorDeath(Owner);
 
 	Owner->Die();
 }
