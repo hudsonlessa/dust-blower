@@ -4,7 +4,16 @@
 #include "DustBlower/Public/Player/HPlayerController.h"
 
 #include "HDebugCVars.h"
+#include "Blueprint/UserWidget.h"
 
+
+void AHPlayerController::OnPossess(APawn* InPawn)
+{
+	Super::OnPossess(InPawn);
+
+	DeleteHUD();
+	CreateHUD();
+}
 
 FHitResult AHPlayerController::Aim(float Range)
 {
@@ -32,6 +41,33 @@ FHitResult AHPlayerController::Aim(float Range)
 	DrawDebugLines(LineStart, LineEnd);
 
 	return Hit;
+}
+
+void AHPlayerController::CreateHUD()
+{
+	if (!ensure(HUDClass))
+	{
+		return;
+	}
+
+	HUD = CreateWidget<UUserWidget>(this, HUDClass);
+	if (!IsValid(HUD))
+	{
+		return;
+	}
+
+	HUD->AddToViewport();
+}
+
+void AHPlayerController::DeleteHUD()
+{
+	if (!IsValid(HUD))
+	{
+		return;
+	}
+
+	HUD->RemoveFromViewport();
+	HUD = nullptr;
 }
 
 void AHPlayerController::DrawDebugLines(const FVector& LineStart, const FVector& LineEnd)

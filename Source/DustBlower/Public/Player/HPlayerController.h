@@ -14,6 +14,19 @@ class DUSTBLOWER_API AHPlayerController : public APlayerController
 public:
 	FHitResult Aim(float Range = 10000.0f);
 
+protected:
+	virtual void OnPossess(APawn* InPawn) override;
+
 private:
+	UPROPERTY(EditDefaultsOnly)
+	TSubclassOf<UUserWidget> HUDClass;
+
+	UPROPERTY()
+	TObjectPtr<UUserWidget> HUD;
+
+	void CreateHUD();
+
+	void DeleteHUD();
+
 	void DrawDebugLines(const FVector& LineStart, const FVector& LineEnd);
 };
