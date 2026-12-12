@@ -4,13 +4,13 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
-#include "DustBlowerGameModeBase.generated.h"
+#include "HGameModeBase.generated.h"
 
 /**
  * 
  */
 UCLASS()
-class DUSTBLOWER_API ADustBlowerGameModeBase : public AGameModeBase
+class DUSTBLOWER_API AHGameModeBase : public AGameModeBase
 {
 	GENERATED_BODY()
 	
