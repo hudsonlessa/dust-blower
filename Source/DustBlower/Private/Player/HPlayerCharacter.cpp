@@ -155,6 +155,8 @@ void AHPlayerCharacter::Die()
 	}
 
 	Controller->UnPossess();
+
+	MeshComponent->SetCollisionResponseToChannel(ECC_PhysicsBody, ECR_Ignore);
 	MeshComponent->SetSimulatePhysics(true);
 
 	SetLifeSpan(10.0f);
