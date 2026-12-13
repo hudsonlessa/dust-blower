@@ -12,5 +12,5 @@ void UHinteractionCue::UpdateText(FText Cue)
 		return;
 	}
 
-	TextBlock->Text = Cue;
+	TextBlock->SetText(Cue);
 }
