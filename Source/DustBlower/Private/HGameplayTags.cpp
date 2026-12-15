@@ -10,3 +10,6 @@ UE_DEFINE_GAMEPLAY_TAG(Command_Action_PlayAnimMontage_LaunchProjectile,
                        "Command.Action.PlayAnimMontage.LaunchProjectile");
 
 UE_DEFINE_GAMEPLAY_TAG(Command_Action_Interact, "Command.Action.Interact");
+
+UE_DEFINE_GAMEPLAY_TAG(Interactable_Status_Open, "Interactable.Status.Open");
+UE_DEFINE_GAMEPLAY_TAG(Interactable_Status_Closed, "Interactable.Status.Closed");

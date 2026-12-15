@@ -11,3 +11,6 @@ UE_DECLARE_GAMEPLAY_TAG_EXTERN(Command_Action_LaunchProjectile_Magic);
 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Command_Action_PlayAnimMontage_LaunchProjectile)
 
 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Command_Action_Interact);
+
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(Interactable_Status_Closed);
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(Interactable_Status_Open);
