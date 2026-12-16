@@ -36,7 +36,7 @@ FHitResult AHPlayerController::Aim(float Range)
 	check(World);
 
 	FHitResult Hit;
-	GetWorld()->LineTraceSingleByChannel(Hit, LineStart, LineEnd, ECC_Visibility, Params);
+	GetWorld()->LineTraceSingleByObjectType(Hit, LineStart, LineEnd, FCollisionObjectQueryParams::AllObjects, Params);
 
 	DrawDebugLines(LineStart, LineEnd);
 
