@@ -11,7 +11,7 @@ public class DustBlower : ModuleRules
 		PublicDependencyModuleNames.AddRange(new string[]
 		{
 			"Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput",
-			"GameplayTags", "UMG"
+			"GameplayTags", "UMG", "AIModule"
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] { });

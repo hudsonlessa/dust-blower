@@ -17,6 +17,9 @@ protected:
 
 private:
 	UPROPERTY(EditDefaultsOnly)
+	float Damage = 0.0f;
+
+	UPROPERTY(EditDefaultsOnly)
 	TObjectPtr<UParticleSystem> MuzzleFlashParticles;
 
 	UPROPERTY(EditDefaultsOnly)

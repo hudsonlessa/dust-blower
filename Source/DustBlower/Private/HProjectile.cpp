@@ -3,6 +3,7 @@
 
 #include "HProjectile.h"
 
+#include "HCharacter.h"
 #include "Components/SphereComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/Character.h"
@@ -41,13 +42,21 @@ void AHProjectile::BeginPlay()
 void AHProjectile::HandleHit(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp,
                              FVector NormalImpulse, const FHitResult& Hit)
 {
-	if (IsValid(OtherActor) && OtherActor->IsA<ACharacter>())
+	if (!IsValid(OtherActor) || !OtherActor->IsA<ACharacter>())
 	{
-		SpawnParticlesAndDestroy(CharacterImpactParticles);
+		SpawnParticlesAndDestroy(WorldImpactParticles);
 		return;
 	}
 
-	SpawnParticlesAndDestroy(WorldImpactParticles);
+	AHCharacter* OtherCharacter = Cast<AHCharacter>(OtherActor);
+	if (!IsValid(OtherCharacter))
+	{
+		return;
+	}
+
+	OtherCharacter->ChangeHealth(-Damage);
+
+	SpawnParticlesAndDestroy(CharacterImpactParticles);
 }
 
 void AHProjectile::SpawnParticlesAndDestroy(UParticleSystem* ParticleSystem)

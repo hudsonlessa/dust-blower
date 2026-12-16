@@ -27,7 +27,7 @@ void UHAttributesComponent::ChangeHealth(float Amount)
 		return;
 	}
 
-	AHPlayerCharacter* Owner = GetOwner<AHPlayerCharacter>();
+	AHCharacter* Owner = GetOwner<AHCharacter>();
 	if (!IsValid(Owner))
 	{
 		return;

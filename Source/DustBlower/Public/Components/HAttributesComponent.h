@@ -24,11 +24,6 @@ public:
 		return Health;
 	}
 
-	FORCEINLINE float GetDamage()
-	{
-		return Damage;
-	}
-
 	UPROPERTY(BlueprintAssignable, Category = "Events")
 	FOnHealthChangedSignature OnHealthChanged;
 
@@ -43,7 +38,4 @@ private:
 	float MaxHealth = 0.0f;
 
 	float Health = 0.0f;
-
-	UPROPERTY(EditDefaultsOnly)
-	float Damage = 0.0f;
 };
