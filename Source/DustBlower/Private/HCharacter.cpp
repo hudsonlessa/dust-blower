@@ -32,6 +32,11 @@ void AHCharacter::Die()
 		return;
 	}
 
+	if (!IsValid(Controller))
+	{
+		return;
+	}
+
 	Controller->UnPossess();
 
 	MeshComponent->SetCollisionResponseToChannel(ECC_PhysicsBody, ECR_Ignore);
