@@ -38,30 +38,30 @@ void UHInteractionComponent::TickComponent(float DeltaTime, ELevelTick TickType,
 	const FHitResult Hit = OwnerController->Aim(Range);
 	AActor* Target = Hit.GetActor();
 
-	IHInteractable* OldInteractable = Interactable;
-	Interactable = Cast<IHInteractable>(Target);
+	AHInteractable* OldInteractable = Interactable;
+	Interactable = Cast<AHInteractable>(Target);
 
 	if (OldInteractable == Interactable)
 	{
 		return;
 	}
 
-	if (OldInteractable)
+	if (IsValid(OldInteractable))
 	{
-		OldInteractable->BeUntargeted();
+		OldInteractable->Blur();
 	}
 
-	if (!Interactable)
+	if (!IsValid(Interactable))
 	{
 		return;
 	}
 
-	Interactable->BeTargeted();
+	Interactable->Focus();
 }
 
 void UHInteractionComponent::Interact()
 {
-	if (!Interactable)
+	if (!IsValid(Interactable))
 	{
 		return;
 	}

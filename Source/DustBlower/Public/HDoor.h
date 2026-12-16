@@ -5,13 +5,12 @@
 #include "CoreMinimal.h"
 #include "HGameplayTags.h"
 #include "HInteractable.h"
-#include "GameFramework/Actor.h"
 #include "HDoor.generated.h"
 
 class UTimelineComponent;
 
 UCLASS()
-class DUSTBLOWER_API AHDoor : public AActor, public IHInteractable
+class DUSTBLOWER_API AHDoor : public AHInteractable
 {
 	GENERATED_BODY()
 
@@ -19,10 +18,6 @@ public:
 	AHDoor();
 
 	virtual void HandleInteraction(UHInteractionComponent* Interactor) override;
-
-	virtual void BeTargeted() override;
-
-	virtual void BeUntargeted() override;
 
 protected:
 	virtual void BeginPlay() override;
@@ -36,11 +31,6 @@ private:
 	float SwingSpeed = 1.0f;
 
 	UPROPERTY(EditDefaultsOnly)
-	TArray<FText> CueTexts;
-
-	int8 CurrentCueTextIndex = -1;
-
-	UPROPERTY(EditDefaultsOnly)
 	TObjectPtr<UCurveFloat> Curve;
 
 	UPROPERTY()
@@ -51,6 +41,4 @@ private:
 
 	UFUNCTION()
 	void HandleTimelineFinish();
-
-	void UpdateInteractionCueText();
 };

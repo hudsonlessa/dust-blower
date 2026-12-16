@@ -3,27 +3,30 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "UObject/Interface.h"
+#include "GameFramework/Actor.h"
 #include "HInteractable.generated.h"
 
 class UHInteractionComponent;
 
-// This class does not need to be modified.
-UINTERFACE()
-class UHInteractable : public UInterface
-{
-	GENERATED_BODY()
-};
+DECLARE_MULTICAST_DELEGATE(FOnFocusSignature);
+DECLARE_MULTICAST_DELEGATE(FOnBlurSignature);
+DECLARE_MULTICAST_DELEGATE(FOnInteractionSignature);
 
-class DUSTBLOWER_API IHInteractable
+UCLASS()
+class DUSTBLOWER_API AHInteractable : public AActor
 {
 	GENERATED_BODY()
 
-	// Add interface functions to this class. This is the class that will be inherited to implement this interface.
 public:
-	virtual void BeTargeted() = 0;
+	FOnFocusSignature OnFocus;
 
-	virtual void BeUntargeted() = 0;
+	FOnBlurSignature OnBlur;
 
-	virtual void HandleInteraction(UHInteractionComponent* Interactor) = 0;
+	FOnInteractionSignature OnInteraction;
+
+	void Focus();
+
+	void Blur();
+
+	virtual void HandleInteraction(UHInteractionComponent* Interactor);
 };

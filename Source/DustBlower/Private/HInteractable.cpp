@@ -4,4 +4,17 @@
 #include "HInteractable.h"
 
 
-// Add default functionality here for any IHInteractable functions that are not pure virtual.
+void AHInteractable::Focus()
+{
+	OnFocus.Broadcast();
+}
+
+void AHInteractable::Blur()
+{
+	OnBlur.Broadcast();
+}
+
+void AHInteractable::HandleInteraction(UHInteractionComponent* Interactor)
+{
+	OnInteraction.Broadcast();
+}

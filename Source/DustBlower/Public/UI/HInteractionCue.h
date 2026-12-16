@@ -4,12 +4,12 @@
 
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
-#include "HinteractionCue.generated.h"
+#include "HInteractionCue.generated.h"
 
 class UTextBlock;
 
 UCLASS()
-class DUSTBLOWER_API UHinteractionCue : public UUserWidget
+class DUSTBLOWER_API UHInteractionCue : public UUserWidget
 {
 	GENERATED_BODY()
 

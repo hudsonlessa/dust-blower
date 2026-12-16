@@ -6,6 +6,8 @@
 #include "HPickup.h"
 #include "HPickup_ChangeHealth.generated.h"
 
+class UHInteractionComponent;
+
 UCLASS(Abstract)
 class DUSTBLOWER_API AHPickup_ChangeHealth : public AHPickup
 {

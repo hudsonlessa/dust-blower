@@ -6,7 +6,7 @@
 #include "Components/ActorComponent.h"
 #include "HInteractionComponent.generated.h"
 
-class IHInteractable;
+class AHInteractable;
 
 UCLASS(ClassGroup=(Custom), meta=(BlueprintSpawnableComponent))
 class DUSTBLOWER_API UHInteractionComponent : public UActorComponent
@@ -27,5 +27,6 @@ private:
 	UPROPERTY(EditDefaultsOnly)
 	float Range = 0.0f;
 
-	IHInteractable* Interactable = nullptr;
+	UPROPERTY()
+	TObjectPtr<AHInteractable> Interactable;
 };

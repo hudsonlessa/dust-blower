@@ -4,26 +4,15 @@
 
 #include "CoreMinimal.h"
 #include "HInteractable.h"
-#include "GameFramework/Actor.h"
 #include "HPickup.generated.h"
 
+class UHInteractionComponent;
+
 UCLASS(Abstract)
-class DUSTBLOWER_API AHPickup : public AActor, public IHInteractable
+class DUSTBLOWER_API AHPickup : public AHInteractable
 {
 	GENERATED_BODY()
 
 public:
-	virtual void BeTargeted() override;
-
-	virtual void BeUntargeted() override;
-
 	virtual void HandleInteraction(UHInteractionComponent* Interactor) override;
-
-protected:
-	// Called when the game starts or when spawned
-	virtual void BeginPlay() override;
-
-private:
-	UPROPERTY(EditDefaultsOnly)
-	FText Cue;
 };

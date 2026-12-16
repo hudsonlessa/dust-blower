@@ -4,8 +4,6 @@
 #include "HDoor.h"
 
 #include "Components/TimelineComponent.h"
-#include "Components/WidgetComponent.h"
-#include "UI/HinteractionCue.h"
 
 
 AHDoor::AHDoor()
@@ -20,6 +18,8 @@ void AHDoor::HandleInteraction(UHInteractionComponent* Interactor)
 		return;
 	}
 
+	Super::HandleInteraction(Interactor);
+
 	SetActorEnableCollision(false);
 
 	if (StatusTag == Interactable_Status_Closed)
@@ -31,35 +31,11 @@ void AHDoor::HandleInteraction(UHInteractionComponent* Interactor)
 	TimelineComponent->ReverseFromEnd();
 }
 
-void AHDoor::BeTargeted()
-{
-	UWidgetComponent* WidgetComponent = GetComponentByClass<UWidgetComponent>();
-	if (!ensure(WidgetComponent))
-	{
-		return;
-	}
-
-	WidgetComponent->SetVisibility(true);
-}
-
-void AHDoor::BeUntargeted()
-{
-	UWidgetComponent* WidgetComponent = GetComponentByClass<UWidgetComponent>();
-	if (!ensure(WidgetComponent))
-	{
-		return;
-	}
-
-	WidgetComponent->SetVisibility(false);
-}
-
 void AHDoor::BeginPlay()
 {
 	Super::BeginPlay();
 
 	InitialRotation = GetActorRotation();
-
-	UpdateInteractionCueText();
 
 	if (!ensure(TimelineComponent) || !ensure(Curve))
 	{
@@ -87,7 +63,6 @@ void AHDoor::HandleTimelineProgress(float Progress)
 
 void AHDoor::HandleTimelineFinish()
 {
-	UpdateInteractionCueText();
 	SetActorEnableCollision(true);
 
 	if (StatusTag == Interactable_Status_Closed)
@@ -97,39 +72,4 @@ void AHDoor::HandleTimelineFinish()
 	}
 
 	StatusTag = Interactable_Status_Closed;
-}
-
-void AHDoor::UpdateInteractionCueText()
-{
-	UWidgetComponent* WidgetComponent = GetComponentByClass<UWidgetComponent>();
-	if (!ensure(WidgetComponent))
-	{
-		return;
-	}
-
-	UUserWidget* Widget = WidgetComponent->GetWidget();
-	if (!ensure(Widget))
-	{
-		return;
-	}
-
-	UHinteractionCue* InteractionCue = Cast<UHinteractionCue>(Widget);
-	if (!IsValid(InteractionCue))
-	{
-		return;
-	}
-
-	if (!ensure(!CueTexts.IsEmpty()))
-	{
-		return;
-	}
-
-	CurrentCueTextIndex = (CurrentCueTextIndex + 1) % CueTexts.Num();
-
-	if (!CueTexts.IsValidIndex(CurrentCueTextIndex))
-	{
-		return;
-	}
-
-	InteractionCue->UpdateText(CueTexts[CurrentCueTextIndex]);
 }
