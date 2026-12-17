@@ -11,10 +11,19 @@ class DUSTBLOWER_API AHAIController : public AAIController
 {
 	GENERATED_BODY()
 
+public:
+	FORCEINLINE virtual FGenericTeamId GetGenericTeamId() const override
+	{
+		return TeamId;
+	}
+
 protected:
 	virtual void OnPossess(APawn* InPawn) override;
 
 private:
+	UPROPERTY(EditDefaultsOnly)
+	FGenericTeamId TeamId;
+
 	UPROPERTY(EditDefaultsOnly)
 	TObjectPtr<UBehaviorTree> BehaviorTree;
 };

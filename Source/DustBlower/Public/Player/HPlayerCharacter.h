@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "GenericTeamAgentInterface.h"
 #include "HCharacter.h"
 #include "HPlayerCharacter.generated.h"
 
@@ -11,11 +12,13 @@ struct FInputActionInstance;
 class UInputAction;
 
 UCLASS()
-class DUSTBLOWER_API AHPlayerCharacter : public AHCharacter
+class DUSTBLOWER_API AHPlayerCharacter : public AHCharacter, public IGenericTeamAgentInterface
 {
 	GENERATED_BODY()
 
 public:
+	virtual FGenericTeamId GetGenericTeamId() const override;
+
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 

@@ -3,21 +3,30 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "GenericTeamAgentInterface.h"
 #include "GameFramework/PlayerController.h"
 #include "HPlayerController.generated.h"
 
 UCLASS()
-class DUSTBLOWER_API AHPlayerController : public APlayerController
+class DUSTBLOWER_API AHPlayerController : public APlayerController, public IGenericTeamAgentInterface
 {
 	GENERATED_BODY()
 
 public:
+	FORCEINLINE virtual FGenericTeamId GetGenericTeamId() const override
+	{
+		return TeamId;
+	}
+
 	FHitResult Aim(float Range = 10000.0f);
 
 protected:
 	virtual void OnPossess(APawn* InPawn) override;
 
 private:
+	UPROPERTY(EditDefaultsOnly)
+	FGenericTeamId TeamId;
+
 	UPROPERTY(EditDefaultsOnly)
 	TSubclassOf<UUserWidget> HUDClass;
 

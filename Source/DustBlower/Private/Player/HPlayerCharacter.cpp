@@ -8,6 +8,17 @@
 #include "ActionCommandSystem/HActionCommandSystemComponent.h"
 
 
+FGenericTeamId AHPlayerCharacter::GetGenericTeamId() const
+{
+	const IGenericTeamAgentInterface* PC = GetController<IGenericTeamAgentInterface>();
+	if (!PC)
+	{
+		return FGenericTeamId::NoTeam;
+	}
+
+	return PC->GetGenericTeamId();
+}
+
 // Called to bind functionality to input
 void AHPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
