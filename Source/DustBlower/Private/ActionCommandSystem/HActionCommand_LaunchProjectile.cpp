@@ -22,13 +22,13 @@ void UHActionCommand_LaunchProjectile::Execute(AActor* Instigator)
 		return;
 	}
 
-	AHPlayerController* InstigatorController = InstigatorPawn->GetController<AHPlayerController>();
-	if (!IsValid(InstigatorController))
+	IHAimCapable* AimCapableController = InstigatorPawn->GetController<IHAimCapable>();
+	if (!AimCapableController)
 	{
 		return;
 	}
 
-	const FHitResult Hit = InstigatorController->Aim();
+	const FHitResult Hit = AimCapableController->Aim();
 	const FVector TargetLocation = Hit.bBlockingHit ? Hit.ImpactPoint : Hit.TraceEnd;
 
 	const USkeletalMeshComponent* InstigatorMesh = Instigator->GetComponentByClass<USkeletalMeshComponent>();

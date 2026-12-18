@@ -13,6 +13,11 @@ AHCharacter::AHCharacter()
 	PrimaryActorTick.bCanEverTick = true;
 }
 
+UHActionCommandSystemComponent* AHCharacter::GetActionCommandSystemComponent()
+{
+	return GetComponentByClass<UHActionCommandSystemComponent>();
+}
+
 void AHCharacter::ChangeHealth(float Amount)
 {
 	UHAttributesComponent* AttributesComponent = GetComponentByClass<UHAttributesComponent>();

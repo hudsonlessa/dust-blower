@@ -4,17 +4,20 @@
 
 #include "CoreMinimal.h"
 #include "HDamageable.h"
+#include "HActionCommandable.h"
 #include "GameFramework/Character.h"
 #include "HCharacter.generated.h"
 
 UCLASS()
-class DUSTBLOWER_API AHCharacter : public ACharacter, public IHDamageable
+class DUSTBLOWER_API AHCharacter : public ACharacter, public IHActionCommandable, public IHDamageable
 {
 	GENERATED_BODY()
 
 public:
 	// Sets default values for this character's properties
 	AHCharacter();
+
+	virtual UHActionCommandSystemComponent* GetActionCommandSystemComponent() override;
 
 	virtual void ChangeHealth(float Amount) override;
 

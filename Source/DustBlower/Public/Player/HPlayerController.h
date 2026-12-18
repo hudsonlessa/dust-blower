@@ -4,11 +4,13 @@
 
 #include "CoreMinimal.h"
 #include "GenericTeamAgentInterface.h"
+#include "HAimCapable.h"
 #include "GameFramework/PlayerController.h"
 #include "HPlayerController.generated.h"
 
 UCLASS()
-class DUSTBLOWER_API AHPlayerController : public APlayerController, public IGenericTeamAgentInterface
+class DUSTBLOWER_API AHPlayerController : public APlayerController, public IGenericTeamAgentInterface,
+                                          public IHAimCapable
 {
 	GENERATED_BODY()
 
@@ -18,7 +20,7 @@ public:
 		return TeamId;
 	}
 
-	FHitResult Aim(float Range = 10000.0f);
+	virtual FHitResult Aim(float Range = 10000.0f) override;
 
 protected:
 	virtual void OnPossess(APawn* InPawn) override;
